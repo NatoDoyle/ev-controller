@@ -1,3 +1,5 @@
+> **Superseded on 1 Nov 2026.** The graded build went back to the MSP430: see [`../../Submission/Code/ev_msp430`](../../Submission/Code/ev_msp430/README.md). This folder is kept for reference only.
+
 # EV Controller Interface: ESP32 port
 
 My MSP430 (Energia) firmware, `../firmware.cpp`, moved to the ESP32-WROVER-E DevKit
