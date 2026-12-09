@@ -1,6 +1,6 @@
-# IES EV controller
+# EV master control unit
 
-This is my EV controller interface project for the Interactive Embedded Systems (IES) module at TU Dublin. Since 1 Nov 2026 the graded build has run on an MSP-EXP430G2ET LaunchPad.
+This is my third-year project, a master control unit (MCU) for an EV. Since 1 Nov 2026 the build has run on an MSP-EXP430G2ET LaunchPad.
 
 ## Where things are
 
