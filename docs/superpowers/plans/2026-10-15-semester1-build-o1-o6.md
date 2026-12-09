@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-15-semester1-outcomes-design.md`
 
-All paths below are relative to the repo root `IES/` unless they start with `esp32-ev/` (which is also inside `IES/`).
+All paths below are relative to the repo root `ev-controller/` unless they start with `esp32-ev/` (which is also inside `ev-controller/`).
 
 ## Global Constraints
 
@@ -18,7 +18,7 @@ All paths below are relative to the repo root `IES/` unless they start with `esp
 - `lib/ev_logic` stays pure C++: no `Arduino.h`, no pins, integer maths only, builds in `pio test -e native`.
 - Analog inputs use ADC1 only (GPIO32–39), because ADC2 stops working while WiFi is on.
 - Pins to avoid: 0, 2, 5, 12, 15 (strapping), 6–11 (flash), 16–17 (PSRAM), 1/3 (USB serial). GPIO14 is allowed only as the optional home-test output.
-- Every edited source file keeps the housekeeping header (`Written / by / Student No. / Revision / Hardware / Description / History / Configuration`). Bump `Revision` and add a `History` line dated 20261015. Keep the trailing line comments on every code line (IES outcome 10: "fully comment all code").
+- Every edited source file keeps the housekeeping header (`Written / by / Student No. / Revision / Hardware / Description / History / Configuration`). Bump `Revision` and add a `History` line dated 20261015. Keep the trailing line comments on every code line (brief outcome 10: "fully comment all code").
 - The transmit array is append-only. When a field is added, update `TX_COUNT`, `TxField`, `txHeader()`, `TX_LINE_MAX`, `esp32-ev/web/index.html` (`FIELDS` + demo line) and `dashboard/EV_Dashboard/EV_Dashboard.pde` (`NUM_FIELDS`, indexes, demo) in the same task.
 - Processing is the graded dashboard. The web dashboard must keep parsing every line; showing the new fields there is a stretch goal and not part of this plan.
 - Rig facts: the speed output is a 0–5 V square wave; the motor is 24 V DC; the armature current output is 1 V/A (maximum voltage not yet measured); the motor is driven by the student's own TIP121 stage.
@@ -138,9 +138,9 @@ If you see `# Joystick centre out of range - using default`, power-cycle without
 - [ ] **Step 2: Write `docs/logbook.md`**
 
 ```markdown
-# Logbook: EV Controller Interface (IES)
+# Logbook: EV Controller Interface
 
-Nathan Doyle · Interactive Embedded Systems · TU Dublin · 2026/27
+Nathan Doyle · TU Dublin · 2026/27
 
 How this logbook works:
 - One entry per working session, newest at the bottom, dated. Each commit records when
@@ -831,7 +831,7 @@ Then run `grep -n "21 \|22 tokens" esp32-ev/web/index.html`. Expected: exactly o
 
 - [ ] **Step 9: Check the web parser in Node**
 
-Run (from `IES/`):
+Run (from `ev-controller/`):
 
 ```bash
 node -e '
@@ -1240,7 +1240,7 @@ and change the catch block body comment `// ignore this line and wait for the ne
 
 - [ ] **Step 9: Build the sketch from the command line**
 
-Run (from `IES/`; the output folder is a scratch folder outside the repo):
+Run (from `ev-controller/`; the output folder is a scratch folder outside the repo):
 
 ```bash
 /Applications/Processing.app/Contents/MacOS/Processing cli --sketch="$PWD/dashboard/EV_Dashboard" --output="$TMPDIR/ev_dashboard_build" --force --build
@@ -1646,7 +1646,7 @@ Lab checklists: `../docs/lab/`.
 
 - [ ] **Step 6: Check the docs match the code**
 
-Run (from `IES/`):
+Run (from `ev-controller/`):
 
 ```bash
 grep -n "PIN_SPEED\b\|PIN_IMOTOR\|PIN_SPEED_TEST" esp32-ev/include/pins.h
@@ -1733,7 +1733,7 @@ git push
 <div class="page">
   <header>
     <h1>EV Controller Interface with DC Servo Rig Speed &amp; Current Sensing</h1>
-    <div class="sub">Nathan Doyle · Interactive Embedded Systems · TU Dublin · ESP32-WROVER-E</div>
+    <div class="sub">Nathan Doyle · TU Dublin · ESP32-WROVER-E</div>
   </header>
 
   <div class="grid">
@@ -1840,7 +1840,7 @@ git push
   </div>
 
   <footer>
-    <span>Code: github.com/NatoDoyle/ies-ev-controller</span>
+    <span>Code: github.com/NatoDoyle/ev-controller</span>
     <span>Out of scope this semester: CAN, H-bridge, regenerative braking, load-cell throttle</span>
   </footer>
 </div>
@@ -1850,7 +1850,7 @@ git push
 
 - [ ] **Step 2: Make the PDF**
 
-Run (from `IES/`):
+Run (from `ev-controller/`):
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$PWD/docs/poster/poster.pdf" "file://$PWD/docs/poster/poster.html"

@@ -18,7 +18,7 @@ pin it replaces.
      suggestion for `platformio.platformio-ide` and any third-party "PlatformIO IDE" copies.
    - Only ever have one of them installed: not "PlatformIO IDE" and "pioarduino IDE" together.
 2. **File → Open Folder… → this `ev-esp32` folder** (the one with `platformio.ini` in it,
-   not the whole `IES` folder).
+   not the whole `ev-controller` folder).
 3. Wait for PlatformIO to finish setting up. The first build downloads the ESP32 toolchain
    and framework (a few GB, once).
 4. In the status bar at the bottom of the window: **✓ Build**, **→ Upload**,

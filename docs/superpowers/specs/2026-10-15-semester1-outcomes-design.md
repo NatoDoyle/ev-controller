@@ -1,14 +1,14 @@
-# Semester 1 outcomes: IES EV Controller (to 10 Dec 2026)
+# Semester 1 outcomes: EV Controller (to 10 Dec 2026)
 
 ## Context
 One project idea, two codebases:
-- **`IES/esp32-ev`** (ESP32-WROVER-E) + **Processing dashboard** (`IES/dashboard/EV_Dashboard`) + web dashboard.
+- **`ev-controller/esp32-ev`** (ESP32-WROVER-E) + **Processing dashboard** (`ev-controller/dashboard/EV_Dashboard`) + web dashboard.
   This is the college-module deliverable. Goal: **the minimum that reliably gets an A**, with the
   user able to **explain every line**. The lecturer has approved the ESP32 port in place of the MSP430.
 - **`fs-master-control-unit`** (ESP32-C3) is the version being developed for Formula Student next year.
   **Paused until after 10 Dec.** No outcomes this semester.
 
-Why this document: the written IES brief (10 learning outcomes, "Project 2025") is out of date.
+Why this document: the written brief (10 learning outcomes, "Project 2025") is out of date.
 The real scope was given on the whiteboard (`IMG_3985.png`): the old brief **plus a speed sensor,
 DC servo rig testing and motor current sensing**. There is no rubric.
 
@@ -18,7 +18,7 @@ The project is not in git. The logbook (digital, printed if needed) has not been
 ## Decisions (from the 15 Oct outcomes interview)
 | Topic | Decision |
 |---|---|
-| Graded build | Extend `IES/esp32-ev`; FS MCU separate and paused |
+| Graded build | Extend `ev-controller/esp32-ev`; FS MCU separate and paused |
 | Semester 1 additions | Speed sensor, DC servo rig (open-loop), motor current sense |
 | Not this semester | CAN, H-bridge, regen braking, load-cell throttle, FFT and freq-to-voltage speed methods |
 | Speed method | Simplest: timer/interrupt pulse timing |
@@ -46,9 +46,9 @@ The project is not in git. The logbook (digital, printed if needed) has not been
 5. **Throttle/brake stay on the joystick** as now; brake still forces motor duty to 0.
 6. **Graded dashboard: Processing.** The web dashboard keeps working; adding the new fields there is a stretch goal.
 7. **Report default:** a 10–15 page technical report (intro, system design, circuits, firmware, testing with real data, conclusions).
-8. **Repo:** root at `IES/`; the lecturer's PDFs and the whiteboard/rig photos are git-ignored (course material).
-9. **Logbook:** `IES/docs/logbook.md` in the repo (each commit timestamps the entries, which is evidence),
-   exported to PDF for printing. Diagrams as images in `IES/docs/logbook/`. Past weeks go in a clearly marked
+8. **Repo:** root at `ev-controller/`; the lecturer's PDFs and the whiteboard/rig photos are git-ignored (course material).
+9. **Logbook:** `ev-controller/docs/logbook.md` in the repo (each commit timestamps the entries, which is evidence),
+   exported to PDF for printing. Diagrams as images in `ev-controller/docs/logbook/`. Past weeks go in a clearly marked
    *retrospective* section; real-time entries start today. You write the entries; Claude supplies material
    (flowcharts, circuit diagrams, calculations, test data) for you to put in your own words.
 10. **"An A" means** (no rubric exists): every requirement works live on demo day, the report proves it with
@@ -58,7 +58,7 @@ The project is not in git. The logbook (digital, printed if needed) has not been
 
 | # | Outcome | Due | Done when | Explain check |
 |---|---|---|---|---|
-| O0 | Project under version control | 16 Oct | `IES/` is a public GitHub repo; first commit = current state; PDFs/photos ignored | — |
+| O0 | Project under version control | 16 Oct | `ev-controller/` is a public GitHub repo; first commit = current state; PDFs/photos ignored | — |
 | O1 | Base build runs on real hardware | 21 Oct (home) | Every existing feature verified on the wired WROVER against a written checklist: 5 switches, joystick X/Y/SEL, LDR headlights, LM35 temp, indicators, gears, motor PWM, brake light, Processing dashboard | You can trace one switch press from pin to dashboard |
 | O2 | A3 poster | 22 Oct | Print-ready A3 PDF: problem, system block diagram (inputs → ESP32 → drive/rig → dashboard), circuits, plan to Dec | You can present it in 2 min |
 | O3 | Speed sensor on the rig | 22 Oct (lab) | Rig disc pulses (0–5 V) → divider → ESP32 → rpm on Processing; agrees with the rig's RPM display within ±5 % at 3 speeds. Pulse level confirmed and slot count measured, both logged | You can explain ISR timing → rpm maths |
@@ -95,11 +95,11 @@ Poster date (22 Oct or 5 Nov) · slots per rev · current output's maximum volta
 ## Verification (of the outcomes as a whole)
 - Each outcome's "done when" is checked on real hardware or as a real artifact (no "should work").
 - Lab days: run the per-session checklist; log measurements in the logbook the same day.
-- Firmware changes: `pio test -e native` in `IES/esp32-ev` stays green; new logic (speed, current scaling) gets unit tests.
+- Firmware changes: `pio test -e native` in `ev-controller/esp32-ev` stays green; new logic (speed, current scaling) gets unit tests.
 
 ## Change of plan, 1 Nov 2026: back to the MSP430
 The ESP32 build was dropped because the ESP32 PCB wiring couldn't be worked out. The graded build is now
-the **MSP430G2553 LaunchPad (Energia)**, following the *IES EV Application Project* brief, plus the rig extras.
+the **MSP430G2553 LaunchPad (Energia)**, following the *EV Application Project* brief, plus the rig extras.
 The board is the **MSP-EXP430G2ET** LaunchPad (eZ-FET debugger, 3.3 V supply; TI guide SLAU772).
 
 | Topic | Now |

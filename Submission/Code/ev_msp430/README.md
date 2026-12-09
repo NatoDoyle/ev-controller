@@ -2,7 +2,7 @@
 
 ## 1. What this is
 
-This is the firmware (an Energia-style sketch) for the IES EV Application Project. It runs on the MSP430G2553 LaunchPad with the application board. It reads the joystick, switches, light sensor (LDR) and temperature sensor (LM35). It drives the indicators, headlight, brake light and motor. It also reads the motor current of the Feedback 33-100 DC servo rig, and its speed in two ways: from the optical sensor on the brake disc and from the tachogenerator. Every 500 ms it sends all the readings to the PC as one comma-separated line (the transmit array). The Processing dashboard reads that line, shows it and logs it.
+This is the firmware (an Energia-style sketch) for the first prototype of my EV master control unit. It runs on the MSP430G2553 LaunchPad with the application board. It reads the joystick, switches, light sensor (LDR) and temperature sensor (LM35). It drives the indicators, headlight, brake light and motor. It also reads the motor current of the Feedback 33-100 DC servo rig, and its speed in two ways: from the optical sensor on the brake disc and from the tachogenerator. Every 500 ms it sends all the readings to the PC as one comma-separated line (the transmit array). The Processing dashboard reads that line, shows it and logs it.
 
 **The board is the MSP-EXP430G2ET LaunchPad.** It has the eZ-FET debugger on the USB side, and its regulator gives the MSP430 **3.3 V** (TI user's guide SLAU772, §2.3.1). VCC on this board was measured at 3290 mV (section 3). Everything in this file is for this board. The older MSP-EXP430G2 Rev 1.5 is different: it runs the MSP430 at 3.6 V, so there `VCC_MV` would be 3600, and its jumpers and parts have other names.
 
@@ -211,7 +211,7 @@ Output-shaft speed = motor speed ÷ 32. **Point the handheld tachometer at the m
 
 #### Understanding the Feedback 33-100 optical sensor
 
-**What the photos show.** The photos are in the folder `feedback 33-100 images/` (at the project root, next to `IES/`), files `IMG_4115.JPG` to `IMG_4121.JPG`.
+**What the photos show.** The photos are in the folder `Photos/feedback 33-100 rig/` (at the project root, next to `ev-controller/`), files `IMG_4115.JPG` to `IMG_4121.JPG`.
 
 - A small green PCB marked "FEEDBACK 33-100" with two reflective sensors, D1 and D2 (`IMG_4115`, `IMG_4119`, `IMG_4120`). They sit at different radii, over two tracks of black marks on the brake disc.
 - A second PCB behind it, on red spacers, with solder pads marked SK1, SK2, SK4, SK8 and SK9. A black wire loops between the two boards (`IMG_4116`, `IMG_4117`, `IMG_4118`).

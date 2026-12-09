@@ -2,8 +2,8 @@
 
 This file lists every change between your original firmware and the new sketch. For each change it shows what the code was, what it is now, why it changed, where the evidence comes from, and how to test it on the board.
 
-- `IES/firmware.cpp` is your original code. It is kept unchanged as the reference, and it still works on the board.
-- `IES/ev_msp430/ev_msp430.ino` is the new firmware. It compiles for the MSP430G2553 with the Energia framework, with no warnings from the sketch. It uses 144 of 512 bytes of RAM and 5122 of 16384 bytes of flash (with change 11).
+- `archive/firmware.cpp` is your original code. It is kept unchanged as the reference, and it still works on the board.
+- `Submission/Code/ev_msp430/ev_msp430.ino` is the new firmware. It compiles for the MSP430G2553 with the Energia framework, with no warnings from the sketch. It uses 144 of 512 bytes of RAM and 5122 of 16384 bytes of flash (with change 11).
 - The board is the **MSP-EXP430G2ET** LaunchPad (the one with the eZ-FET debugger). Its guide is SLAU772. It is built and flashed with PlatformIO using the `platformio.ini` in this folder (README section 2); Energia is not needed. (In Energia the board would be "MSP-EXP430G2ET w/ MSP430G2553".) Its pin map is the same as the older MSP-EXP430G2553 LaunchPad, so `P1_6`, `P2_2`, `A3` and so on mean the same pins.
 - Every changed or new line in the new file either has a comment that starts `CHANGE n`, or sits inside a block (a function, an `if`, a `for` or the transmit array) whose opening line has one. All of that block belongs to the same change. Examples are the closing braces and the labelled fields of the transmit array. To find change 7, search the file for `CHANGE 7`.
 - A few lines say `CHANGE 1+3`, `CHANGE 1+4`, `CHANGE 6+10`, `CHANGE 7+9`, `CHANGE 8+9` or `CHANGE 10+11` because one line serves two changes.
