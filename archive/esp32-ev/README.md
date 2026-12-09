@@ -1,6 +1,6 @@
 # EV Controller Interface: ESP32-WROVER-E port
 
-This is the IES mini-project ("EV Controller Interface"), rebuilt on an ESP32-WROVER-E DevKit (DevKitC-VE). The original was written for the MSP430 in Energia (`../firmware.cpp`).
+This is the "EV Controller Interface" mini-project, rebuilt on an ESP32-WROVER-E DevKit (DevKitC-VE). The original was written for the MSP430 in Energia (`../firmware.cpp`).
 
 | Part | Where | Runs on |
 |---|---|---|

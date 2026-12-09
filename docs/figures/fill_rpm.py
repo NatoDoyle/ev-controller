@@ -1,4 +1,4 @@
-"""Draw the rpm and current against duty chart for the IES report and slides.
+"""Draw the rpm and current against duty chart for the report and slides.
 
 Measured on Thu 3 Dec 2026: Feedback 33-100 rig, bench supply 15 V, magnetic brake off.
 Duty is the motor duty (field 8) read from the dashboard log, as a percentage of 255.
