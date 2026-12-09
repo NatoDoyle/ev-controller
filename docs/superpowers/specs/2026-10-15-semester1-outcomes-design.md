@@ -96,3 +96,26 @@ Poster date (22 Oct or 5 Nov) · slots per rev · current output's maximum volta
 - Each outcome's "done when" is checked on real hardware or as a real artifact (no "should work").
 - Lab days: run the per-session checklist; log measurements in the logbook the same day.
 - Firmware changes: `pio test -e native` in `IES/esp32-ev` stays green; new logic (speed, current scaling) gets unit tests.
+
+## Change of plan, 1 Nov 2026: back to the MSP430
+The ESP32 build was dropped because the ESP32 PCB wiring couldn't be worked out. The graded build is now
+the **MSP430G2553 LaunchPad (Energia)**, following the *IES EV Application Project* brief, plus the rig extras.
+The board is the **MSP-EXP430G2ET** LaunchPad (eZ-FET debugger, 3.3 V supply; TI guide SLAU772).
+
+| Topic | Now |
+|---|---|
+| Firmware | `ev_msp430/ev_msp430.ino`, made from the original `firmware.cpp` (kept unchanged) with 11 numbered, marked changes (CHANGE 11, the tacho on P1.1/A1, added 5 Nov). Every change, with before/after code, reason, evidence and test, is in `ev_msp430/CHANGES.md` |
+| Wiring, tests, lab checklist | `ev_msp430/README.md` |
+| Dashboard | New small Processing sketch `dashboard/MSP430_Dashboard` (9600 baud, 14-field CSV line (12 before CHANGE 11), logs every line to CSV). The ESP32 `EV_Dashboard` is no longer used |
+| Gears | Dropped (an EV has no gearbox). This removes brief LO9, and S1/S3 are no longer read for LO1, so **confirm it with the lecturer** |
+| Pins freed by dropping gears | P2.2 (was S1) = rig speed pulses (interrupt); P2.3 (was S3) = joystick button (digital); P1.3/A3 (was joystick button) = rig motor current |
+| Bugs found in the original code | Motor PWM wrapped in the 16-bit timer register (about 15 % at 551, full on from 767); brake light inverted and saturated. (The ADC full scale is not a bug on this board: VCC measured 3.29 V on the MSP-EXP430G2ET, so the original 3.3 V temperature factor was right. The 3.6 V figure only applies to the older MSP-EXP430G2 Rev 1.5.) |
+| Motor drive | TIP121 base resistor 1 kΩ → 470 Ω before the rig. 1 kΩ gives about 2.0 mA base current at light load and about 0.79 mA at 3 A (VCC 3.29 V): fine for the kit motor at home, too weak for the rig motor at 2–3 A. (The course handout's 10 kΩ is weaker still.) 1N5822 flyback diode, heatsink |
+
+Superseded: everything above that names `esp32-ev`, `ev-esp32`, the WROVER, `pio test -e native`, and
+the ESP32 web dashboard. The outcomes O3–O11 and the dates stand; O1's checklist now means the
+MSP430 build (the gear item no longer applies).
+
+4 Nov 2026: firmware flashed and bench-tested on the board. Results are in `ev_msp430/README.md`, section 8 ("Bench test, 4 Nov 2026").
+
+5 Nov 2026: `ev_msp430.ino` formatted to a compact style at the user's request (spaces and blank lines only; the built firmware was byte-identical before and after). CHANGE 11 added: the rig tachogenerator on P1.1/A1 (the unused UART receive pin; the J101 RXD jumper must come off before the tacho is used, TXD stays; on 5 Nov with RXD still fitted the tacho read full scale, 14,147 mV / 5,658 rpm, as predicted) through a 33k/10k divider, sent as two new fields, so there are now **11 changes and a 14-field line**. Speed is now measured three ways, all at the motor shaft: optical pulses (field 10), tacho (field 13) and the handheld tachometer. `SLOTS` set to 8 from the Feedback 33-002 manual, to be confirmed by counting in the lab. Details in `ev_msp430/README.md` (sections 3, 5a, 5e, 7c, 8 and 9).
